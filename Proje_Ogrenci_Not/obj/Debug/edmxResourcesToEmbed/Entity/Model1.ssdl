@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="OgrenciNotModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="TBL_Akademisyen">
+    <Key>
+      <PropertyRef Name="AkademisyenID" />
+    </Key>
+    <Property Name="AkademisyenID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AkademisyenAd" Type="nvarchar" MaxLength="30" />
+    <Property Name="AkademisyenSoyad" Type="nvarchar" MaxLength="30" />
+    <Property Name="Unvan" Type="nvarchar" MaxLength="30" />
+    <Property Name="AkademisyenNumara" Type="char" MaxLength="5" />
+    <Property Name="AkademisyenSifre" Type="nvarchar" MaxLength="10" />
+    <Property Name="AkademisyenD_Tarihi" Type="date" />
+  </EntityType>
+  <EntityType Name="TBL_Bolum">
+    <Key>
+      <PropertyRef Name="BolumID" />
+    </Key>
+    <Property Name="BolumID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BolumAd" Type="nvarchar" MaxLength="30" />
+  </EntityType>
+  <EntityType Name="TBL_Dersler">
+    <Key>
+      <PropertyRef Name="DersID" />
+    </Key>
+    <Property Name="DersID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DersAd" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="TBL_Notlar">
+    <Key>
+      <PropertyRef Name="NotID" />
+    </Key>
+    <Property Name="NotID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Sinav1" Type="int" />
+    <Property Name="Sinav2" Type="int" />
+    <Property Name="Sinav3" Type="int" />
+    <Property Name="Proje" Type="int" />
+    <Property Name="Quiz1" Type="int" />
+    <Property Name="Quiz2" Type="int" />
+    <Property Name="Ortalama" Type="decimal" Precision="5" Scale="2" />
+    <Property Name="Ders" Type="int" />
+    <Property Name="Ogrenci" Type="int" />
+  </EntityType>
+  <EntityType Name="TBL_Ogrenci">
+    <Key>
+      <PropertyRef Name="OgrenciID" />
+    </Key>
+    <Property Name="OgrenciID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OgrenciAd" Type="nvarchar" MaxLength="20" />
+    <Property Name="OgrenciSoyad" Type="nvarchar" MaxLength="25" />
+    <Property Name="OgrenciNumara" Type="char" MaxLength="5" />
+    <Property Name="OgrenciMail" Type="nvarchar" MaxLength="50" />
+    <Property Name="OgrenciSifre" Type="nvarchar" MaxLength="10" />
+    <Property Name="OgrenciResim" Type="nvarchar" MaxLength="100" />
+    <Property Name="OgrenciD_Tarihi" Type="date" />
+    <Property Name="OgrenciBolum" Type="int" />
+    <Property Name="Ogrenci_durum" Type="bit" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'OgrenciNot.dbo.View_1' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="View_1">
+    <Key>
+      <PropertyRef Name="NotID" />
+    </Key>
+    <Property Name="NotID" Type="int" Nullable="false" />
+    <Property Name="OgrenciAd" Type="nvarchar" MaxLength="20" />
+    <Property Name="OgrenciSoyad" Type="nvarchar" MaxLength="25" />
+    <Property Name="DersAd" Type="nvarchar" MaxLength="50" />
+    <Property Name="Sinav1" Type="tinyint" />
+    <Property Name="Sinav2" Type="tinyint" />
+    <Property Name="Sinav3" Type="tinyint" />
+    <Property Name="Quiz1" Type="tinyint" />
+    <Property Name="Quiz2" Type="tinyint" />
+    <Property Name="Proje" Type="tinyint" />
+    <Property Name="Ortalama" Type="decimal" Precision="5" Scale="2" />
+  </EntityType>
+  <Association Name="FK_TBL_Notlar_TBL_Dersler">
+    <End Role="TBL_Dersler" Type="Self.TBL_Dersler" Multiplicity="0..1" />
+    <End Role="TBL_Notlar" Type="Self.TBL_Notlar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBL_Dersler">
+        <PropertyRef Name="DersID" />
+      </Principal>
+      <Dependent Role="TBL_Notlar">
+        <PropertyRef Name="Ders" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TBL_Notlar_TBL_Ogrenci">
+    <End Role="TBL_Ogrenci" Type="Self.TBL_Ogrenci" Multiplicity="0..1" />
+    <End Role="TBL_Notlar" Type="Self.TBL_Notlar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBL_Ogrenci">
+        <PropertyRef Name="OgrenciID" />
+      </Principal>
+      <Dependent Role="TBL_Notlar">
+        <PropertyRef Name="Ogrenci" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TBL_Ogrenci_TBL_Bolum">
+    <End Role="TBL_Bolum" Type="Self.TBL_Bolum" Multiplicity="0..1" />
+    <End Role="TBL_Ogrenci" Type="Self.TBL_Ogrenci" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBL_Bolum">
+        <PropertyRef Name="BolumID" />
+      </Principal>
+      <Dependent Role="TBL_Ogrenci">
+        <PropertyRef Name="OgrenciBolum" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="Notlar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <EntityContainer Name="OgrenciNotModelStoreContainer">
+    <EntitySet Name="TBL_Akademisyen" EntityType="Self.TBL_Akademisyen" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_Bolum" EntityType="Self.TBL_Bolum" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_Dersler" EntityType="Self.TBL_Dersler" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_Notlar" EntityType="Self.TBL_Notlar" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_Ogrenci" EntityType="Self.TBL_Ogrenci" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="View_1" EntityType="Self.View_1" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [View_1].[NotID] AS [NotID], 
+    [View_1].[OgrenciAd] AS [OgrenciAd], 
+    [View_1].[OgrenciSoyad] AS [OgrenciSoyad], 
+    [View_1].[DersAd] AS [DersAd], 
+    [View_1].[Sinav1] AS [Sinav1], 
+    [View_1].[Sinav2] AS [Sinav2], 
+    [View_1].[Sinav3] AS [Sinav3], 
+    [View_1].[Quiz1] AS [Quiz1], 
+    [View_1].[Quiz2] AS [Quiz2], 
+    [View_1].[Proje] AS [Proje], 
+    [View_1].[Ortalama] AS [Ortalama]
+    FROM [dbo].[View_1] AS [View_1]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK_TBL_Notlar_TBL_Dersler" Association="Self.FK_TBL_Notlar_TBL_Dersler">
+      <End Role="TBL_Dersler" EntitySet="TBL_Dersler" />
+      <End Role="TBL_Notlar" EntitySet="TBL_Notlar" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TBL_Notlar_TBL_Ogrenci" Association="Self.FK_TBL_Notlar_TBL_Ogrenci">
+      <End Role="TBL_Ogrenci" EntitySet="TBL_Ogrenci" />
+      <End Role="TBL_Notlar" EntitySet="TBL_Notlar" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TBL_Ogrenci_TBL_Bolum" Association="Self.FK_TBL_Ogrenci_TBL_Bolum">
+      <End Role="TBL_Bolum" EntitySet="TBL_Bolum" />
+      <End Role="TBL_Ogrenci" EntitySet="TBL_Ogrenci" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

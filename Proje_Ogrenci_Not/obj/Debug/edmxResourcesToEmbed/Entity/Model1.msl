@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="OgrenciNotModelStoreContainer" CdmEntityContainer="OgrenciNotEntities">
+    <EntitySetMapping Name="TBL_Akademisyen">
+      <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Akademisyen">
+        <MappingFragment StoreEntitySet="TBL_Akademisyen">
+          <ScalarProperty Name="AkademisyenID" ColumnName="AkademisyenID" />
+          <ScalarProperty Name="AkademisyenAd" ColumnName="AkademisyenAd" />
+          <ScalarProperty Name="AkademisyenSoyad" ColumnName="AkademisyenSoyad" />
+          <ScalarProperty Name="Unvan" ColumnName="Unvan" />
+          <ScalarProperty Name="AkademisyenNumara" ColumnName="AkademisyenNumara" />
+          <ScalarProperty Name="AkademisyenSifre" ColumnName="AkademisyenSifre" />
+          <ScalarProperty Name="AkademisyenD_Tarihi" ColumnName="AkademisyenD_Tarihi" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TBL_Bolum">
+      <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Bolum">
+        <MappingFragment StoreEntitySet="TBL_Bolum">
+          <ScalarProperty Name="BolumID" ColumnName="BolumID" />
+          <ScalarProperty Name="BolumAd" ColumnName="BolumAd" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TBL_Dersler">
+      <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Dersler">
+        <MappingFragment StoreEntitySet="TBL_Dersler">
+          <ScalarProperty Name="DersID" ColumnName="DersID" />
+          <ScalarProperty Name="DersAd" ColumnName="DersAd" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TBL_Ogrenci">
+      <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Ogrenci">
+        <MappingFragment StoreEntitySet="TBL_Ogrenci">
+          <ScalarProperty Name="Ogrenci_durum" ColumnName="Ogrenci_durum" />
+          <ScalarProperty Name="OgrenciID" ColumnName="OgrenciID" />
+          <ScalarProperty Name="OgrenciAd" ColumnName="OgrenciAd" />
+          <ScalarProperty Name="OgrenciSoyad" ColumnName="OgrenciSoyad" />
+          <ScalarProperty Name="OgrenciNumara" ColumnName="OgrenciNumara" />
+          <ScalarProperty Name="OgrenciMail" ColumnName="OgrenciMail" />
+          <ScalarProperty Name="OgrenciSifre" ColumnName="OgrenciSifre" />
+          <ScalarProperty Name="OgrenciResim" ColumnName="OgrenciResim" />
+          <ScalarProperty Name="OgrenciD_Tarihi" ColumnName="OgrenciD_Tarihi" />
+          <ScalarProperty Name="OgrenciBolum" ColumnName="OgrenciBolum" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_1">
+      <EntityTypeMapping TypeName="OgrenciNotModel.View_1">
+        <MappingFragment StoreEntitySet="View_1">
+          <ScalarProperty Name="Ortalama" ColumnName="Ortalama" />
+          <ScalarProperty Name="Proje" ColumnName="Proje" />
+          <ScalarProperty Name="Quiz2" ColumnName="Quiz2" />
+          <ScalarProperty Name="Quiz1" ColumnName="Quiz1" />
+          <ScalarProperty Name="Sinav3" ColumnName="Sinav3" />
+          <ScalarProperty Name="Sinav2" ColumnName="Sinav2" />
+          <ScalarProperty Name="Sinav1" ColumnName="Sinav1" />
+          <ScalarProperty Name="DersAd" ColumnName="DersAd" />
+          <ScalarProperty Name="OgrenciSoyad" ColumnName="OgrenciSoyad" />
+          <ScalarProperty Name="OgrenciAd" ColumnName="OgrenciAd" />
+          <ScalarProperty Name="NotID" ColumnName="NotID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TBL_Notlar">
+      <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Notlar">
+        <MappingFragment StoreEntitySet="TBL_Notlar">
+          <ScalarProperty Name="Ogrenci" ColumnName="Ogrenci" />
+          <ScalarProperty Name="Ders" ColumnName="Ders" />
+          <ScalarProperty Name="Ortalama" ColumnName="Ortalama" />
+          <ScalarProperty Name="Quiz2" ColumnName="Quiz2" />
+          <ScalarProperty Name="Quiz1" ColumnName="Quiz1" />
+          <ScalarProperty Name="Proje" ColumnName="Proje" />
+          <ScalarProperty Name="Sinav3" ColumnName="Sinav3" />
+          <ScalarProperty Name="Sinav2" ColumnName="Sinav2" />
+          <ScalarProperty Name="Sinav1" ColumnName="Sinav1" />
+          <ScalarProperty Name="NotID" ColumnName="NotID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="Notlar" FunctionName="OgrenciNotModel.Store.Notlar">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="OgrenciNotModel.Notlar_Result">
+          <ScalarProperty Name="NotID" ColumnName="NotID" />
+          <ScalarProperty Name="DersAd" ColumnName="DersAd" />
+          <ScalarProperty Name="OgrenciAd" ColumnName="OgrenciAd" />
+          <ScalarProperty Name="OgrenciSoyad" ColumnName="OgrenciSoyad" />
+          <ScalarProperty Name="Sinav1" ColumnName="Sinav1" />
+          <ScalarProperty Name="Sinav2" ColumnName="Sinav2" />
+          <ScalarProperty Name="Sinav3" ColumnName="Sinav3" />
+          <ScalarProperty Name="Quiz1" ColumnName="Quiz1" />
+          <ScalarProperty Name="Quiz2" ColumnName="Quiz2" />
+          <ScalarProperty Name="Proje" ColumnName="Proje" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

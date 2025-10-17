@@ -1,0 +1,427 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="OgrenciNotModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="TBL_Akademisyen">
+          <Key>
+            <PropertyRef Name="AkademisyenID" />
+          </Key>
+          <Property Name="AkademisyenID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AkademisyenAd" Type="nvarchar" MaxLength="30" />
+          <Property Name="AkademisyenSoyad" Type="nvarchar" MaxLength="30" />
+          <Property Name="Unvan" Type="nvarchar" MaxLength="30" />
+          <Property Name="AkademisyenNumara" Type="char" MaxLength="5" />
+          <Property Name="AkademisyenSifre" Type="nvarchar" MaxLength="10" />
+          <Property Name="AkademisyenD_Tarihi" Type="date" />
+        </EntityType>
+        <EntityType Name="TBL_Bolum">
+          <Key>
+            <PropertyRef Name="BolumID" />
+          </Key>
+          <Property Name="BolumID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BolumAd" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="TBL_Dersler">
+          <Key>
+            <PropertyRef Name="DersID" />
+          </Key>
+          <Property Name="DersID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DersAd" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TBL_Notlar">
+          <Key>
+            <PropertyRef Name="NotID" />
+          </Key>
+          <Property Name="NotID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Sinav1" Type="int" />
+          <Property Name="Sinav2" Type="int" />
+          <Property Name="Sinav3" Type="int" />
+          <Property Name="Proje" Type="int" />
+          <Property Name="Quiz1" Type="int" />
+          <Property Name="Quiz2" Type="int" />
+          <Property Name="Ortalama" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Ders" Type="int" />
+          <Property Name="Ogrenci" Type="int" />
+        </EntityType>
+        <EntityType Name="TBL_Ogrenci">
+          <Key>
+            <PropertyRef Name="OgrenciID" />
+          </Key>
+          <Property Name="OgrenciID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OgrenciAd" Type="nvarchar" MaxLength="20" />
+          <Property Name="OgrenciSoyad" Type="nvarchar" MaxLength="25" />
+          <Property Name="OgrenciNumara" Type="char" MaxLength="5" />
+          <Property Name="OgrenciMail" Type="nvarchar" MaxLength="50" />
+          <Property Name="OgrenciSifre" Type="nvarchar" MaxLength="10" />
+          <Property Name="OgrenciResim" Type="nvarchar" MaxLength="100" />
+          <Property Name="OgrenciD_Tarihi" Type="date" />
+          <Property Name="OgrenciBolum" Type="int" />
+          <Property Name="Ogrenci_durum" Type="bit" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'OgrenciNot.dbo.View_1' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="View_1">
+          <Key>
+            <PropertyRef Name="NotID" />
+          </Key>
+          <Property Name="NotID" Type="int" Nullable="false" />
+          <Property Name="OgrenciAd" Type="nvarchar" MaxLength="20" />
+          <Property Name="OgrenciSoyad" Type="nvarchar" MaxLength="25" />
+          <Property Name="DersAd" Type="nvarchar" MaxLength="50" />
+          <Property Name="Sinav1" Type="tinyint" />
+          <Property Name="Sinav2" Type="tinyint" />
+          <Property Name="Sinav3" Type="tinyint" />
+          <Property Name="Quiz1" Type="tinyint" />
+          <Property Name="Quiz2" Type="tinyint" />
+          <Property Name="Proje" Type="tinyint" />
+          <Property Name="Ortalama" Type="decimal" Precision="5" Scale="2" />
+        </EntityType>
+        <Association Name="FK_TBL_Notlar_TBL_Dersler">
+          <End Role="TBL_Dersler" Type="Self.TBL_Dersler" Multiplicity="0..1" />
+          <End Role="TBL_Notlar" Type="Self.TBL_Notlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Dersler">
+              <PropertyRef Name="DersID" />
+            </Principal>
+            <Dependent Role="TBL_Notlar">
+              <PropertyRef Name="Ders" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_Notlar_TBL_Ogrenci">
+          <End Role="TBL_Ogrenci" Type="Self.TBL_Ogrenci" Multiplicity="0..1" />
+          <End Role="TBL_Notlar" Type="Self.TBL_Notlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Ogrenci">
+              <PropertyRef Name="OgrenciID" />
+            </Principal>
+            <Dependent Role="TBL_Notlar">
+              <PropertyRef Name="Ogrenci" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_Ogrenci_TBL_Bolum">
+          <End Role="TBL_Bolum" Type="Self.TBL_Bolum" Multiplicity="0..1" />
+          <End Role="TBL_Ogrenci" Type="Self.TBL_Ogrenci" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Bolum">
+              <PropertyRef Name="BolumID" />
+            </Principal>
+            <Dependent Role="TBL_Ogrenci">
+              <PropertyRef Name="OgrenciBolum" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="Notlar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="OgrenciNotModelStoreContainer">
+          <EntitySet Name="TBL_Akademisyen" EntityType="Self.TBL_Akademisyen" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Bolum" EntityType="Self.TBL_Bolum" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Dersler" EntityType="Self.TBL_Dersler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Notlar" EntityType="Self.TBL_Notlar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBL_Ogrenci" EntityType="Self.TBL_Ogrenci" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="View_1" EntityType="Self.View_1" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [View_1].[NotID] AS [NotID], 
+    [View_1].[OgrenciAd] AS [OgrenciAd], 
+    [View_1].[OgrenciSoyad] AS [OgrenciSoyad], 
+    [View_1].[DersAd] AS [DersAd], 
+    [View_1].[Sinav1] AS [Sinav1], 
+    [View_1].[Sinav2] AS [Sinav2], 
+    [View_1].[Sinav3] AS [Sinav3], 
+    [View_1].[Quiz1] AS [Quiz1], 
+    [View_1].[Quiz2] AS [Quiz2], 
+    [View_1].[Proje] AS [Proje], 
+    [View_1].[Ortalama] AS [Ortalama]
+    FROM [dbo].[View_1] AS [View_1]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_TBL_Notlar_TBL_Dersler" Association="Self.FK_TBL_Notlar_TBL_Dersler">
+            <End Role="TBL_Dersler" EntitySet="TBL_Dersler" />
+            <End Role="TBL_Notlar" EntitySet="TBL_Notlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_Notlar_TBL_Ogrenci" Association="Self.FK_TBL_Notlar_TBL_Ogrenci">
+            <End Role="TBL_Ogrenci" EntitySet="TBL_Ogrenci" />
+            <End Role="TBL_Notlar" EntitySet="TBL_Notlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_Ogrenci_TBL_Bolum" Association="Self.FK_TBL_Ogrenci_TBL_Bolum">
+            <End Role="TBL_Bolum" EntitySet="TBL_Bolum" />
+            <End Role="TBL_Ogrenci" EntitySet="TBL_Ogrenci" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="OgrenciNotModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="TBL_Akademisyen">
+          <Key>
+            <PropertyRef Name="AkademisyenID" />
+          </Key>
+          <Property Name="AkademisyenID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AkademisyenAd" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="AkademisyenSoyad" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Unvan" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="AkademisyenNumara" Type="String" MaxLength="5" FixedLength="true" Unicode="false" />
+          <Property Name="AkademisyenSifre" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="AkademisyenD_Tarihi" Type="DateTime" Precision="0" />
+        </EntityType>
+        <EntityType Name="TBL_Bolum">
+          <Key>
+            <PropertyRef Name="BolumID" />
+          </Key>
+          <Property Name="BolumID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BolumAd" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBL_Ogrenci" Relationship="Self.FK_TBL_Ogrenci_TBL_Bolum" FromRole="TBL_Bolum" ToRole="TBL_Ogrenci" />
+        </EntityType>
+        <EntityType Name="TBL_Dersler">
+          <Key>
+            <PropertyRef Name="DersID" />
+          </Key>
+          <Property Name="DersID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DersAd" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBL_Notlar" Relationship="OgrenciNotModel.FK_TBL_Notlar_TBL_Dersler" FromRole="TBL_Dersler" ToRole="TBL_Notlar" />
+        </EntityType>
+        <EntityType Name="TBL_Ogrenci">
+          <Key>
+            <PropertyRef Name="OgrenciID" />
+          </Key>
+          <Property Name="OgrenciID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OgrenciAd" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="OgrenciSoyad" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="OgrenciNumara" Type="String" MaxLength="5" FixedLength="true" Unicode="false" />
+          <Property Name="OgrenciMail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OgrenciSifre" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="OgrenciResim" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="OgrenciD_Tarihi" Type="DateTime" Precision="0" />
+          <Property Name="OgrenciBolum" Type="Int32" />
+          <NavigationProperty Name="TBL_Bolum" Relationship="Self.FK_TBL_Ogrenci_TBL_Bolum" FromRole="TBL_Ogrenci" ToRole="TBL_Bolum" />
+          <Property Name="Ogrenci_durum" Type="Boolean" />
+          <NavigationProperty Name="TBL_Notlar" Relationship="OgrenciNotModel.FK_TBL_Notlar_TBL_Ogrenci" FromRole="TBL_Ogrenci" ToRole="TBL_Notlar" />
+        </EntityType>
+        <Association Name="FK_TBL_Ogrenci_TBL_Bolum">
+          <End Role="TBL_Bolum" Type="Self.TBL_Bolum" Multiplicity="0..1" />
+          <End Role="TBL_Ogrenci" Type="Self.TBL_Ogrenci" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Bolum">
+              <PropertyRef Name="BolumID" />
+            </Principal>
+            <Dependent Role="TBL_Ogrenci">
+              <PropertyRef Name="OgrenciBolum" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="OgrenciNotEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="TBL_Akademisyen" EntityType="Self.TBL_Akademisyen" />
+          <EntitySet Name="TBL_Bolum" EntityType="Self.TBL_Bolum" />
+          <EntitySet Name="TBL_Dersler" EntityType="Self.TBL_Dersler" />
+          <EntitySet Name="TBL_Ogrenci" EntityType="Self.TBL_Ogrenci" />
+          <AssociationSet Name="FK_TBL_Ogrenci_TBL_Bolum" Association="Self.FK_TBL_Ogrenci_TBL_Bolum">
+            <End Role="TBL_Bolum" EntitySet="TBL_Bolum" />
+            <End Role="TBL_Ogrenci" EntitySet="TBL_Ogrenci" />
+          </AssociationSet>
+          <EntitySet Name="View_1" EntityType="OgrenciNotModel.View_1" />
+          <EntitySet Name="TBL_Notlar" EntityType="OgrenciNotModel.TBL_Notlar" />
+          <AssociationSet Name="FK_TBL_Notlar_TBL_Dersler" Association="OgrenciNotModel.FK_TBL_Notlar_TBL_Dersler">
+            <End Role="TBL_Dersler" EntitySet="TBL_Dersler" />
+            <End Role="TBL_Notlar" EntitySet="TBL_Notlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBL_Notlar_TBL_Ogrenci" Association="OgrenciNotModel.FK_TBL_Notlar_TBL_Ogrenci">
+            <End Role="TBL_Ogrenci" EntitySet="TBL_Ogrenci" />
+            <End Role="TBL_Notlar" EntitySet="TBL_Notlar" />
+          </AssociationSet>
+          <FunctionImport Name="Notlar" ReturnType="Collection(OgrenciNotModel.Notlar_Result)" />
+        </EntityContainer>
+        <EntityType Name="View_1">
+          <Key>
+            <PropertyRef Name="NotID" />
+          </Key>
+          <Property Name="NotID" Type="Int32" Nullable="false" />
+          <Property Name="OgrenciAd" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="OgrenciSoyad" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="DersAd" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Sinav1" Type="Byte" />
+          <Property Name="Sinav2" Type="Byte" />
+          <Property Name="Sinav3" Type="Byte" />
+          <Property Name="Quiz1" Type="Byte" />
+          <Property Name="Quiz2" Type="Byte" />
+          <Property Name="Proje" Type="Byte" />
+          <Property Name="Ortalama" Type="Decimal" Precision="5" Scale="2" />
+        </EntityType>
+        <EntityType Name="TBL_Notlar">
+          <Key>
+            <PropertyRef Name="NotID" />
+          </Key>
+          <Property Name="NotID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Sinav1" Type="Int32" />
+          <Property Name="Sinav2" Type="Int32" />
+          <Property Name="Sinav3" Type="Int32" />
+          <Property Name="Proje" Type="Int32" />
+          <Property Name="Quiz1" Type="Int32" />
+          <Property Name="Quiz2" Type="Int32" />
+          <Property Name="Ortalama" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Ders" Type="Int32" />
+          <Property Name="Ogrenci" Type="Int32" />
+          <NavigationProperty Name="TBL_Dersler" Relationship="OgrenciNotModel.FK_TBL_Notlar_TBL_Dersler" FromRole="TBL_Notlar" ToRole="TBL_Dersler" />
+          <NavigationProperty Name="TBL_Ogrenci" Relationship="OgrenciNotModel.FK_TBL_Notlar_TBL_Ogrenci" FromRole="TBL_Notlar" ToRole="TBL_Ogrenci" />
+        </EntityType>
+        <Association Name="FK_TBL_Notlar_TBL_Dersler">
+          <End Type="OgrenciNotModel.TBL_Dersler" Role="TBL_Dersler" Multiplicity="0..1" />
+          <End Type="OgrenciNotModel.TBL_Notlar" Role="TBL_Notlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Dersler">
+              <PropertyRef Name="DersID" />
+            </Principal>
+            <Dependent Role="TBL_Notlar">
+              <PropertyRef Name="Ders" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBL_Notlar_TBL_Ogrenci">
+          <End Type="OgrenciNotModel.TBL_Ogrenci" Role="TBL_Ogrenci" Multiplicity="0..1" />
+          <End Type="OgrenciNotModel.TBL_Notlar" Role="TBL_Notlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBL_Ogrenci">
+              <PropertyRef Name="OgrenciID" />
+            </Principal>
+            <Dependent Role="TBL_Notlar">
+              <PropertyRef Name="Ogrenci" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="Notlar_Result">
+          <Property Type="Int32" Name="NotID" Nullable="false" />
+          <Property Type="String" Name="DersAd" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="OgrenciAd" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="OgrenciSoyad" Nullable="true" MaxLength="25" />
+          <Property Type="Int32" Name="Sinav1" Nullable="true" />
+          <Property Type="Int32" Name="Sinav2" Nullable="true" />
+          <Property Type="Int32" Name="Sinav3" Nullable="true" />
+          <Property Type="Int32" Name="Quiz1" Nullable="true" />
+          <Property Type="Int32" Name="Quiz2" Nullable="true" />
+          <Property Type="Int32" Name="Proje" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="OgrenciNotModelStoreContainer" CdmEntityContainer="OgrenciNotEntities">
+          <EntitySetMapping Name="TBL_Akademisyen">
+            <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Akademisyen">
+              <MappingFragment StoreEntitySet="TBL_Akademisyen">
+                <ScalarProperty Name="AkademisyenID" ColumnName="AkademisyenID" />
+                <ScalarProperty Name="AkademisyenAd" ColumnName="AkademisyenAd" />
+                <ScalarProperty Name="AkademisyenSoyad" ColumnName="AkademisyenSoyad" />
+                <ScalarProperty Name="Unvan" ColumnName="Unvan" />
+                <ScalarProperty Name="AkademisyenNumara" ColumnName="AkademisyenNumara" />
+                <ScalarProperty Name="AkademisyenSifre" ColumnName="AkademisyenSifre" />
+                <ScalarProperty Name="AkademisyenD_Tarihi" ColumnName="AkademisyenD_Tarihi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Bolum">
+            <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Bolum">
+              <MappingFragment StoreEntitySet="TBL_Bolum">
+                <ScalarProperty Name="BolumID" ColumnName="BolumID" />
+                <ScalarProperty Name="BolumAd" ColumnName="BolumAd" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Dersler">
+            <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Dersler">
+              <MappingFragment StoreEntitySet="TBL_Dersler">
+                <ScalarProperty Name="DersID" ColumnName="DersID" />
+                <ScalarProperty Name="DersAd" ColumnName="DersAd" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Ogrenci">
+            <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Ogrenci">
+              <MappingFragment StoreEntitySet="TBL_Ogrenci">
+                <ScalarProperty Name="Ogrenci_durum" ColumnName="Ogrenci_durum" />
+                <ScalarProperty Name="OgrenciID" ColumnName="OgrenciID" />
+                <ScalarProperty Name="OgrenciAd" ColumnName="OgrenciAd" />
+                <ScalarProperty Name="OgrenciSoyad" ColumnName="OgrenciSoyad" />
+                <ScalarProperty Name="OgrenciNumara" ColumnName="OgrenciNumara" />
+                <ScalarProperty Name="OgrenciMail" ColumnName="OgrenciMail" />
+                <ScalarProperty Name="OgrenciSifre" ColumnName="OgrenciSifre" />
+                <ScalarProperty Name="OgrenciResim" ColumnName="OgrenciResim" />
+                <ScalarProperty Name="OgrenciD_Tarihi" ColumnName="OgrenciD_Tarihi" />
+                <ScalarProperty Name="OgrenciBolum" ColumnName="OgrenciBolum" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="View_1">
+            <EntityTypeMapping TypeName="OgrenciNotModel.View_1">
+              <MappingFragment StoreEntitySet="View_1">
+                <ScalarProperty Name="Ortalama" ColumnName="Ortalama" />
+                <ScalarProperty Name="Proje" ColumnName="Proje" />
+                <ScalarProperty Name="Quiz2" ColumnName="Quiz2" />
+                <ScalarProperty Name="Quiz1" ColumnName="Quiz1" />
+                <ScalarProperty Name="Sinav3" ColumnName="Sinav3" />
+                <ScalarProperty Name="Sinav2" ColumnName="Sinav2" />
+                <ScalarProperty Name="Sinav1" ColumnName="Sinav1" />
+                <ScalarProperty Name="DersAd" ColumnName="DersAd" />
+                <ScalarProperty Name="OgrenciSoyad" ColumnName="OgrenciSoyad" />
+                <ScalarProperty Name="OgrenciAd" ColumnName="OgrenciAd" />
+                <ScalarProperty Name="NotID" ColumnName="NotID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBL_Notlar">
+            <EntityTypeMapping TypeName="OgrenciNotModel.TBL_Notlar">
+              <MappingFragment StoreEntitySet="TBL_Notlar">
+                <ScalarProperty Name="Ogrenci" ColumnName="Ogrenci" />
+                <ScalarProperty Name="Ders" ColumnName="Ders" />
+                <ScalarProperty Name="Ortalama" ColumnName="Ortalama" />
+                <ScalarProperty Name="Quiz2" ColumnName="Quiz2" />
+                <ScalarProperty Name="Quiz1" ColumnName="Quiz1" />
+                <ScalarProperty Name="Proje" ColumnName="Proje" />
+                <ScalarProperty Name="Sinav3" ColumnName="Sinav3" />
+                <ScalarProperty Name="Sinav2" ColumnName="Sinav2" />
+                <ScalarProperty Name="Sinav1" ColumnName="Sinav1" />
+                <ScalarProperty Name="NotID" ColumnName="NotID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Notlar" FunctionName="OgrenciNotModel.Store.Notlar">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="OgrenciNotModel.Notlar_Result">
+                <ScalarProperty Name="NotID" ColumnName="NotID" />
+                <ScalarProperty Name="DersAd" ColumnName="DersAd" />
+                <ScalarProperty Name="OgrenciAd" ColumnName="OgrenciAd" />
+                <ScalarProperty Name="OgrenciSoyad" ColumnName="OgrenciSoyad" />
+                <ScalarProperty Name="Sinav1" ColumnName="Sinav1" />
+                <ScalarProperty Name="Sinav2" ColumnName="Sinav2" />
+                <ScalarProperty Name="Sinav3" ColumnName="Sinav3" />
+                <ScalarProperty Name="Quiz1" ColumnName="Quiz1" />
+                <ScalarProperty Name="Quiz2" ColumnName="Quiz2" />
+                <ScalarProperty Name="Proje" ColumnName="Proje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

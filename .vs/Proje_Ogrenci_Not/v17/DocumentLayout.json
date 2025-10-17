@@ -1,0 +1,145 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|c:\\users\\oznur\\source\\repos\\c#\\proje\\proje_ogrenci_not\\proje_ogrenci_not\\formlar\\frmgiris.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|solutionrelative:proje_ogrenci_not\\formlar\\frmgiris.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\proje_ogrenci_not\\formlar\\frmogrencipanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|solutionrelative:proje_ogrenci_not\\formlar\\frmogrencipanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\proje_ogrenci_not\\formlar\\frmogrencipanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|solutionrelative:proje_ogrenci_not\\formlar\\frmogrencipanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\proje_ogrenci_not\\formlar\\frmharita.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|solutionrelative:proje_ogrenci_not\\formlar\\frmharita.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\proje_ogrenci_not\\entity\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|solutionrelative:proje_ogrenci_not\\entity\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\proje_ogrenci_not\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|solutionrelative:proje_ogrenci_not\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\proje_ogrenci_not\\formlar\\frmharita.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|solutionrelative:proje_ogrenci_not\\formlar\\frmharita.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\proje_ogrenci_not\\formlar\\frmgiris.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{99593AA8-F4BF-4B17-9669-C37B337703B1}|Proje_Ogrenci_Not\\Proje_Ogrenci_Not.csproj|solutionrelative:proje_ogrenci_not\\formlar\\frmgiris.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Model1.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Entity\\Model1.edmx",
+              "RelativeDocumentMoniker": "Proje_Ogrenci_Not\\Entity\\Model1.edmx",
+              "ToolTip": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Entity\\Model1.edmx [Diagram1]",
+              "RelativeToolTip": "Proje_Ogrenci_Not\\Entity\\Model1.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2025-01-21T10:48:10.248Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmHarita.cs",
+              "DocumentMoniker": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmHarita.cs",
+              "RelativeDocumentMoniker": "Proje_Ogrenci_Not\\Formlar\\FrmHarita.cs",
+              "ToolTip": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmHarita.cs",
+              "RelativeToolTip": "Proje_Ogrenci_Not\\Formlar\\FrmHarita.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-30T10:06:33.176Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmOgrenciPanel.cs",
+              "DocumentMoniker": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmOgrenciPanel.cs",
+              "RelativeDocumentMoniker": "Proje_Ogrenci_Not\\Formlar\\FrmOgrenciPanel.cs",
+              "ToolTip": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmOgrenciPanel.cs",
+              "RelativeToolTip": "Proje_Ogrenci_Not\\Formlar\\FrmOgrenciPanel.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAgwA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-30T09:43:54.839Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmOgrenciPanel.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmOgrenciPanel.cs",
+              "RelativeDocumentMoniker": "Proje_Ogrenci_Not\\Formlar\\FrmOgrenciPanel.cs",
+              "ToolTip": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmOgrenciPanel.cs [Design]",
+              "RelativeToolTip": "Proje_Ogrenci_Not\\Formlar\\FrmOgrenciPanel.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-30T09:43:16.858Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmGiris.cs",
+              "DocumentMoniker": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmGiris.cs",
+              "RelativeDocumentMoniker": "Proje_Ogrenci_Not\\Formlar\\FrmGiris.cs",
+              "ToolTip": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmGiris.cs",
+              "RelativeToolTip": "Proje_Ogrenci_Not\\Formlar\\FrmGiris.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAowEkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-30T09:41:20.55Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FrmHarita.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmHarita.cs",
+              "RelativeDocumentMoniker": "Proje_Ogrenci_Not\\Formlar\\FrmHarita.cs",
+              "ToolTip": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmHarita.cs [Design]",
+              "RelativeToolTip": "Proje_Ogrenci_Not\\Formlar\\FrmHarita.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-30T09:41:17.07Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FrmGiris.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmGiris.cs",
+              "RelativeDocumentMoniker": "Proje_Ogrenci_Not\\Formlar\\FrmGiris.cs",
+              "ToolTip": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Formlar\\FrmGiris.cs [Design]",
+              "RelativeToolTip": "Proje_Ogrenci_Not\\Formlar\\FrmGiris.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-30T09:41:14.108Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Program.cs",
+              "RelativeDocumentMoniker": "Proje_Ogrenci_Not\\Program.cs",
+              "ToolTip": "C:\\Users\\Oznur\\source\\repos\\c#\\Proje\\Proje_Ogrenci_Not\\Proje_Ogrenci_Not\\Program.cs",
+              "RelativeToolTip": "Proje_Ogrenci_Not\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-07-24T06:28:14.67Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
